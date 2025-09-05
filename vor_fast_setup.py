@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.spatial import Delaunay
 
 #################### GLOBAL PARAMETERS ##################
 A = 6374.0e3       # Earth radius
@@ -48,4 +49,4 @@ def calc_cart_map(lons, lats, hemisphere='NH'):
     
     xypoints = np.stack([x.reshape(nlon_nlat),y.reshape(nlon_nlat)], axis = 1)
 
-    return xypoints
+    return Delaunay(xypoints)

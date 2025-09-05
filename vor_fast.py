@@ -17,7 +17,7 @@ along with vortex-moments.  If not, see <http://www.gnu.org/licenses/>.
 '''
 
 import numpy as np
-from scipy.interpolate import griddata  
+from scipy.interpolate import LinearNDInterpolator
 
 #################### GLOBAL PARAMETERS ##################
 A = 6374.0e3       # Earth radius
@@ -93,8 +93,10 @@ def sph_to_car(field, lons, lats, xypoints,resolution):
     
     cart_gridx, cart_gridy = np.meshgrid(cart_x_points,cart_y_points)
 
-    field_cart = griddata(xypoints, np.array(xyvals), (cart_gridx,cart_gridy), \
-                        method='linear')  # Might want to change to cubic etc?
+    # field_cart = griddata(xypoints, np.array(xyvals), (cart_gridx,cart_gridy), \
+    #                     method='linear')  # Might want to change to cubic etc?
+    interpolator = LinearNDInterpolator(xypoints, np.array(xyvals))
+    field_cart = interpolator(cart_gridx, cart_gridy)
                               
     return field_cart, cart_x_points, cart_y_points  
                 
