@@ -10,6 +10,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
+from numpy import ma
+
 import vor_fast
 import vor_fast_setup
 
@@ -20,6 +22,11 @@ lons = ncin.variables['longitude'][:]
 lats = ncin.variables['latitude'][:]
 days = ncin.variables['time'][:]
 ncin.close()
+
+if not ma.is_masked(lons):
+    lons = ma.getdata(lons)
+if not ma.is_masked(lats):
+    lats = ma.getdata(lats)
 
 # Set up cartesian mapping xypoints and restrict to NH
 gph_nh, lats_nh, xypoints = vor_fast_setup.setup(gph,lats,lons,'NH')
